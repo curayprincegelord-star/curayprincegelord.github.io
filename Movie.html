@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinemaHub - Movie Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">🎬 CinemaHub</div>
+        <ul class="nav-links">
+            <li><a href="#" onclick="showSection('home')">Home</a></li>
+            <li><a href="#" onclick="showSection('movies')">Movies</a></li>
+            <li><a href="#" onclick="showSection('myTickets')">My Tickets</a></li>
+            <li><a href="#" onclick="showSection('about')">About</a></li>
+        </ul>
+    </nav>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-spinner"></div>
+        <p id="loadingText">Loading...</p>
+    </div>
+
+    <!-- Home Section -->
+    <section id="home" class="section active">
+        <div class="hero">
+            <h1>Welcome to CinemaHub</h1>
+            <p>Select a movie, choose your seats, and book your tickets instantly!</p>
+            <button class="btn-primary" onclick="showSection('movies')">Browse Movies</button>
+        </div>
+    </section>
+
+    <!-- Movies Section -->
+    <section id="movies" class="section">
+        <h2>🎥 Now Showing</h2>
+        <div class="movies-grid" id="moviesGrid">
+            <!-- Movies loaded via JS -->
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="section">
+        <h2>🎟️ Book Your Tickets</h2>
+        <div class="booking-container">
+            <div class="movie-info" id="selectedMovieInfo"></div>
+            
+            <h3>Step 1: Select Seats</h3>
+            <div class="screen">SCREEN THIS WAY ↓</div>
+            <div class="seats-container" id="seatsContainer"></div>
+            
+            <div class="legend">
+                <span class="seat available"></span> Available
+                <span class="seat selected"></span> Selected
+                <span class="seat taken"></span> Taken
+            </div>
+
+            <h3>Step 2: Summary</h3>
+            <div class="summary-box">
+                <p>Selected Seats: <span id="selectedSeatsText">None</span></p>
+                <p>Price per Ticket: ₱<span id="ticketPrice">0</span>.00</p>
+                <p><strong>Total: ₱<span id="totalCost">0</span>.00</strong></p>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn-secondary" onclick="goBack()">← Back to Movies</button>
+                <button class="btn-primary" id="confirmBtn" onclick="confirmBooking()" disabled>Confirm Booking</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Confirmation Section -->
+    <section id="confirmation" class="section">
+        <div class="confirmation-card">
+            <h2>✅ Booking Confirmed!</h2>
+            <div class="ticket-details" id="ticketDetails"></div>
+            <div class="btn-group">
+                <button class="btn-secondary" onclick="saveTicket()">💾 Save Ticket</button>
+                <button class="btn-primary" onclick="showSection('movies')">Book Another Movie</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Tickets Section -->
+    <section id="myTickets" class="section">
+        <h2>🎫 My Tickets</h2>
+        <div id="ticketsList" class="tickets-list">
+            <p class="empty-text">You have no booked tickets yet.</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="about-box">
+            <h2>About CinemaHub</h2>
+            <p>Your simple, fast movie ticket booking system.</p>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
